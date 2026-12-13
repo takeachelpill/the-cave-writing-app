@@ -7,13 +7,41 @@
     "start": "electron .",
     "package": "electron-builder"
   },
-  "keywords": ["writing", "editor", "distraction-free", "markdown"],
+  "keywords": [
+    "writing",
+    "editor",
+    "distraction-free",
+    "markdown"
+  ],
   "author": "",
   "license": "MIT",
+  "build": {
+    "appId": "com.writing-app.app",
+    "productName": "Writing App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "fonts/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
   "dependencies": {
     "docx": "^9.0.2"
   },
   "devDependencies": {
-    "electron": "^28.0.0"
+    "electron": "^28.0.0",
+    "electron-builder": "^26.18.0"
   }
 }
